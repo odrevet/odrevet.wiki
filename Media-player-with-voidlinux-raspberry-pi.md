@@ -29,6 +29,14 @@ rm /var/service/agetty-tty1
 ln -s /etc/sv/agetty-autologin-tty1 /var/service
 ```
 
+# Auto mount connected usb drive
+
+In `/etc/fstab`
+
+```
+/dev/sda1 /mnt auto defaults,nofail 0 0
+```
+
 # Fuzzy search add to playlist
 
 
@@ -39,14 +47,6 @@ mocp --clear
 find /mnt -type f | fzf --multi --bind='ctrl-a:select-all' | xargs -d '\n' mocp -a
 mocp --play
 
-```
-
-# Auto mount connected usb drive
-
-In `/etc/fstab`
-
-```
-/dev/sda1 /mnt auto defaults,nofail 0 0
 ```
 
 # bind a key to a script
