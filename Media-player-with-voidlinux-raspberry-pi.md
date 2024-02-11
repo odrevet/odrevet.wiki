@@ -23,7 +23,7 @@ BAUD_RATE=38400
 TERM_NAME=linux
 ```
 
-Connection tty2 puis
+Log onto tty2 then
 ```
 rm /var/service/agetty-tty1
 ln -s /etc/sv/agetty-autologin-tty1 /var/service
