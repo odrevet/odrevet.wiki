@@ -29,21 +29,6 @@ rm /var/service/agetty-tty1
 ln -s /etc/sv/agetty-autologin-tty1 /var/service
 ```
 
-# .zshrc
-
-```
-alias  emacs=qemacs
-mocp -S
-bindkey -s '!' "zsh ~/fuzzy-playlist.sh\n"
-```
-
-# Play a stream
-
-```
-mocp -a http://relay2.bide-et-musique.com:9100
-mocp -p
-```
-
 # Fuzzy search add to playlist
 
 
@@ -72,6 +57,14 @@ To control mocp
 Example, start server on s press
 ```
 bindkey -s "s" "mocp -S"
+```
+
+# .zshrc
+
+```
+alias  emacs=qemacs
+mocp -S
+bindkey -s '!' "zsh ~/fuzzy-playlist.sh\n"
 ```
 
 # Desactivate fs check
