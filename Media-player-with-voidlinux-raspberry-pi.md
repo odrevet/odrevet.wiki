@@ -60,12 +60,8 @@ mocp --play
 
 # bind a key to a script
 
-To control mocp
-
-
-Example, start server on s press
 ```
-bindkey -s "s" "mocp -S"
+bindkey -s '!' "zsh ~/fuzzy-playlist.sh\n"
 ```
 
 # .zshrc
