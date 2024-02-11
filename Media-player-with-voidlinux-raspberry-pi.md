@@ -74,10 +74,6 @@ Example, start server on s press
 bindkey -s "s" "mocp -S"
 ```
 
-## tts
-
-To test: `mimic`
-
 # Desactivate fs check
 
 Prevent the system to run the rescue shell.
