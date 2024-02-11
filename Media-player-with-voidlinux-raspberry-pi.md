@@ -4,7 +4,7 @@
 chsh -s /bin/bash
 xbps-install -Su
 xbps-install -u xbps
-xbps-install alsa-utils moc qemacs fzf
+xbps-install alsa-utils moc qemacs fzf sox
 useradd -m -d /home/player -g audio player
 qemacs /boot/config.txt # uncomment dtparam=audio=on
 ```
@@ -63,8 +63,11 @@ bindkey -s "s" "mocp -S"
 
 ```
 alias  emacs=qemacs
+amixer set 'Headphone' 100%
+play -n synth 0.1 sine 340
 mocp -S
 bindkey -s '!' "zsh ~/fuzzy-playlist.sh\n"
+zsh ~/fuzzy-playlist.sh
 ```
 
 # Desactivate fs check
