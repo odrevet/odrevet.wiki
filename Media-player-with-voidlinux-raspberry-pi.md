@@ -37,6 +37,15 @@ In `/etc/fstab`
 /dev/sda1 /mnt auto defaults,nofail 0 0
 ```
 
+# Desactivate fs check
+
+Prevent the system to run the rescue shell.
+As the raspberry is shutdown by cutting power using a switch.
+
+```
+in /etc/fstab set last value to 0
+```
+
 # Fuzzy search add to playlist
 
 
@@ -68,15 +77,6 @@ play -n synth 0.1 sine 340
 mocp -S
 bindkey -s '!' "zsh ~/fuzzy-playlist.sh\n"
 zsh ~/fuzzy-playlist.sh
-```
-
-# Desactivate fs check
-
-Prevent the system to run the rescue shell.
-As the raspberry is shutdown by cutting power using a switch.
-
-```
-in /etc/fstab set last value to 0
 ```
 
 # Sources
