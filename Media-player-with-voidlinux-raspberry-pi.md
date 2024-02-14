@@ -84,12 +84,23 @@ bindkey -s '!' "zsh ~/fuzzy-playlist.sh\n"
 # .zshrc
 
 ```
-alias  emacs=qemacs
+alias  emacs=qemacs    
 amixer set 'Headphone' 100%
-play -n synth 0.1 sine 340
+
+# start music on console server
 mocp -S
+
+
+# cache music list
+find /mnt > musics_list.txt
+
+# play a beep sound
+play -n synth 0.1 sine 340
+
+#bind keys
 bindkey -s '!' "zsh ~/fuzzy-playlist.sh\n"
-zsh ~/fuzzy-playlist.sh
+bindkey -s '*' "zsh ~/fuzzy-dir-playlist.sh\n"
+bindkey -s '?' "zsh ~/random.sh\n"
 ```
 
 # Sources
