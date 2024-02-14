@@ -58,7 +58,7 @@ mocp --play
 
 ```
 
-# Interacrive mode with cache
+## Interacrive mode with cache
 
 Add in .zshrc: 
 
