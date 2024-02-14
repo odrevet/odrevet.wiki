@@ -48,7 +48,7 @@ in /etc/fstab set last value to 0
 
 # Fuzzy search add to playlist
 
-
+## Interactive mode
 ~/fuzzy-playlist.sh
 
 ```
@@ -58,7 +58,7 @@ mocp --play
 
 ```
 
-or with cache
+# Interacrive mode with cache
 
 Add in .zshrc: 
 
@@ -74,6 +74,17 @@ fzf --multi -e --bind='ctrl-a:select-all' < musics_list.txt | head -n 99 | xargs
 mocp --play
 ```
 
+## from input
+```
+play -n synth 0.1 sine 340
+
+echo "Enter music filter:"
+read -r filter
+
+mocp --clear
+fzf -e --filter $filter < musics_list.txt | head -n 99 | xargs -d '\n' mocp -a
+mocp --play
+```
 
 # bind a key to a script
 
