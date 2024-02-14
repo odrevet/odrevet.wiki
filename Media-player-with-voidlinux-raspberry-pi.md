@@ -53,7 +53,7 @@ in /etc/fstab set last value to 0
 
 ```
 mocp --clear
-find /mnt -type f | fzf --multi --bind='ctrl-a:select-all' | xargs -d '\n' mocp -a
+find /mnt -type f | fzf --multi -e --bind='ctrl-a:select-all' | xargs -d '\n' mocp -a
 mocp --play
 
 ```
@@ -70,7 +70,7 @@ find /mnt > musics_list.txt
 
 ```
 mocp --clear
-fzf --preview 'cat {}' --multi -e --bind='ctrl-a:select-all' < musics_list.txt | head -n 99 | xargs -d '\n' mocp -a
+fzf --multi -e --bind='ctrl-a:select-all' < musics_list.txt | head -n 99 | xargs -d '\n' mocp -a
 mocp --play
 ```
 
