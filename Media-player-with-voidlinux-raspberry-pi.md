@@ -49,7 +49,7 @@ in /etc/fstab set last value to 0
 # Fuzzy search add to playlist
 
 
-* ~/fuzzy-playlist.sh
+~/fuzzy-playlist.sh
 
 ```
 mocp --clear
@@ -57,6 +57,21 @@ find /mnt -type f | fzf --multi --bind='ctrl-a:select-all' | xargs -d '\n' mocp 
 mocp --play
 
 ```
+
+or with cache
+
+```
+find /mnt > musics_list.txt
+```
+
+~/fuzzy-playlist.sh
+
+```
+mocp --clear
+fzf --preview 'cat {}' --multi -e --bind='ctrl-a:select-all' < musics_list.txt | head -n 99 | xargs -d '\n' mocp -a
+mocp --play
+```
+
 
 # bind a key to a script
 
