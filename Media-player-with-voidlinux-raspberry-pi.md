@@ -60,6 +60,8 @@ mocp --play
 
 or with cache
 
+Add in .zshrc: 
+
 ```
 find /mnt > musics_list.txt
 ```
