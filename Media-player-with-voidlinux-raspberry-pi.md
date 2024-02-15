@@ -82,7 +82,7 @@ echo "Enter music filter:"
 read -r filter
 
 mocp --clear
-fzf -e --filter $filter < musics_list.txt | head -n 99 | xargs -d '\n' mocp -a
+fzf -e --filter "$filter" < musics_list.txt | head -n 64 | xargs -d '\n' mocp -a
 mocp --play
 ```
 
@@ -103,7 +103,7 @@ mocp -S
 
 
 # cache music list
-find /mnt > musics_list.txt
+find /mnt -type f -name "*.mp3" -o -name "*.ogg" -o -name "*.flac" > musics_list.txt
 
 # play a beep sound
 play -n synth 0.1 sine 340
