@@ -26,27 +26,29 @@ BAUD_RATE=38400
 TERM_NAME=linux
 ```
 
-Log onto tty2 then
+Log onto tty2 using `chvt2` and do
 ```
 rm /var/service/agetty-tty1
 ln -s /etc/sv/agetty-autologin-tty1 /var/service
 ```
 
-# Auto mount connected usb drive
+# Changes to /etc/fstab
 
-In `/etc/fstab`
+## Auto mount connected usb drive
 
 ```
 /dev/sda1 /mnt auto defaults,nofail 0 0
 ```
 
-# Desactivate fs check
+## Desactivate fs check
 
 Prevent the system to run the rescue shell.
 As the raspberry is shutdown by cutting power using a switch.
 In `/etc/fstab` set last value to 0
 
 # Fuzzy search add to playlist
+
+With user `player`
 
 `musics_list.txt` must be generated once, and when musics on drive are changed (see `.zshrc`)
 
@@ -63,13 +65,7 @@ fzf -e --filter "$filter" < musics_list.txt | head -n 64 | xargs -d '\n' mocp -a
 mocp --play
 ```
 
-# bind a key to a script
-
-```
-bindkey -s '!' "zsh ~/fuzzy-playlist.sh\n"
-```
-
-# .zshrc
+# .bashrc
 
 ```
 alias  emacs=qemacs    
@@ -78,12 +74,11 @@ amixer set 'Headphone' 100%
 # start music on console server
 mocp -S
 
-
 # play a beep sound
 play -n synth 0.1 sine 340
 
 #bind keys
-bindkey -s '!' "zsh ~/fuzzy-playlist.sh\n"
+bindkey -s '!' "bash ~/fuzzy-playlist.sh\n"
 bindkey -s '^R' "find /mnt -type f -name "*.mp3" -o -name "*.ogg" -o -name "*.flac" > ~/musics_list.txt"
 ```
 
