@@ -48,33 +48,8 @@ in /etc/fstab set last value to 0
 
 # Fuzzy search add to playlist
 
-## Interactive mode
-~/fuzzy-playlist.sh
+`musics_list.txt` must be generated once, and when musics on drive are changed (see `.zshrc`)
 
-```
-mocp --clear
-find /mnt -type f | fzf --multi -e --bind='ctrl-a:select-all' | xargs -d '\n' mocp -a
-mocp --play
-
-```
-
-## Interacrive mode with cache
-
-Add in .zshrc: 
-
-```
-find /mnt > musics_list.txt
-```
-
-~/fuzzy-playlist.sh
-
-```
-mocp --clear
-fzf --multi -e --bind='ctrl-a:select-all' < musics_list.txt | head -n 99 | xargs -d '\n' mocp -a
-mocp --play
-```
-
-## from input
 ```
 play -n synth 0.1 sine 340
 
@@ -102,16 +77,12 @@ amixer set 'Headphone' 100%
 mocp -S
 
 
-# cache music list
-find /mnt -type f -name "*.mp3" -o -name "*.ogg" -o -name "*.flac" > musics_list.txt
-
 # play a beep sound
 play -n synth 0.1 sine 340
 
 #bind keys
 bindkey -s '!' "zsh ~/fuzzy-playlist.sh\n"
-bindkey -s '*' "zsh ~/fuzzy-dir-playlist.sh\n"
-bindkey -s '?' "zsh ~/random.sh\n"
+bindkey -s '^R' "find /mnt -type f -name "*.mp3" -o -name "*.ogg" -o -name "*.flac" > ~/musics_list.txt"
 ```
 
 # Sources
