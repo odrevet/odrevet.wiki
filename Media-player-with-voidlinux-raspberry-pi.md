@@ -78,8 +78,8 @@ mocp -S
 play -n synth 0.1 sine 340
 
 #bind keys
-bindkey -s '!' "bash ~/fuzzy-playlist.sh\n"
-bindkey -s '^R' "find /mnt -type f -name "*.mp3" -o -name "*.ogg" -o -name "*.flac" > ~/musics_list.txt"
+bind '"\002":"bash ~/fuzzy-playlist.sh\n"'
+#bind '"\003":"find /mnt -type f -name "*.mp3" -o -name "*.ogg" -o -name "*.flac" > ~/musics_list.txt"'
 ```
 
 # Sources
