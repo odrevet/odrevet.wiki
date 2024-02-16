@@ -50,6 +50,8 @@ in /etc/fstab set last value to 0
 
 `musics_list.txt` must be generated once, and when musics on drive are changed (see `.zshrc`)
 
+* ~/fuzzy-playlist.sh
+
 ```
 play -n synth 0.1 sine 340
 
