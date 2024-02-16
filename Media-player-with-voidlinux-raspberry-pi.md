@@ -2,12 +2,15 @@
 
 ```
 chsh -s /bin/bash
-xbps-install -Su
+/bin/bash
 xbps-install -u xbps
 xbps-install alsa-utils moc qemacs fzf sox
-useradd -m -d /home/player -g audio player
-qemacs /boot/config.txt # uncomment dtparam=audio=on
+useradd -m -g audio player -s /bin/bash
 ```
+
+# enable audio
+
+uncomment `dtparam=audio=on` in `/boot/config.txt`
 
 # Auto login
 
