@@ -41,10 +41,7 @@ In `/etc/fstab`
 
 Prevent the system to run the rescue shell.
 As the raspberry is shutdown by cutting power using a switch.
-
-```
-in /etc/fstab set last value to 0
-```
+In `/etc/fstab` set last value to 0
 
 # Fuzzy search add to playlist
 
