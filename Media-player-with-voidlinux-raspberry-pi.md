@@ -67,17 +67,28 @@ read -r filter
 
 musics=$(fzf -e --filter "$filter" < musics_list.txt)
 
+musics=$(fzf -e --filter "$filter" < musics_list.txt)
+
+if [ -z "$musics" ]; then
+    echo "No match"
+    exit
+fi
+
 mocp --stop
 mocp --clear
 
 if [[ -n $shuffle ]]; then
     musics=$(echo "$musics" | shuf)
+else
+    # sort alphabetically since fzf sort by length
+    musics=$(echo "$musics" | sort)
 fi
 
 if [[ -n $truncat ]]; then
     musics=$(echo "$musics" | head -n "$truncat")
 fi
 
+echo "$musics"
 echo "$musics" | xargs -d '\n' mocp -a
 mocp --play
 ```
