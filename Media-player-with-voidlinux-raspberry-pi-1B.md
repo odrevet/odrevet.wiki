@@ -16,10 +16,10 @@ uncomment `dtparam=audio=on` in `/boot/config.txt`
 
 ```
 cp -R /etc/sv/agetty-tty1 /etc/sv/agetty-autologin-tty1
-qemacs /etc/sv/agetty-autologin-tty1/conf
 ```
 
-Auto log `player` user
+Edit `/etc/sv/agetty-autologin-tty1/conf` and change it to:
+
 ```
 GETTY_ARGS="--autologin player --noclear"
 BAUD_RATE=38400
