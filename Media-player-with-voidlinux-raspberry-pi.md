@@ -110,3 +110,9 @@ if [ -z "$SSH_CLIENT" ]; then
 fi
 ```
 
+# .moc/config
+
+```
+SoundDriver = ALSA
+ALSAStutterDefeat = yes
+```
