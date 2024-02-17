@@ -55,39 +55,58 @@ With user `player`
 * ~/fuzzy-playlist.sh
 
 ```
+#!/bin/bash
+
+truncat=$1
+shuffle=$2
+
 play -n synth 0.1 sine 340
 
 echo "Enter music filter:"
 read -r filter
 
+musics=$(fzf -e --filter "$filter" < musics_list.txt)
+
+mocp --stop
 mocp --clear
-fzf -e --filter "$filter" < musics_list.txt | head -n 64 | xargs -d '\n' mocp -a
+
+if [[ -n $shuffle ]]; then
+    musics=$(echo "$musics" | shuf)
+fi
+
+if [[ -n $truncat ]]; then
+    musics=$(echo "$musics" | head -n "$truncat")
+fi
+
+echo "$musics" | xargs -d '\n' mocp -a
 mocp --play
 ```
 
 # .bashrc
 
 ```
-alias  emacs=qemacs    
-amixer set 'Headphone' 100%
+cd ~
 
-# start music on console server
-mocp -S
+alias emacs=qemacs
 
-# play a beep sound
-play -n synth 0.1 sine 340
+if [ -z "$SSH_CLIENT" ]; then
+    # Commands to run only for non-SSH interactive sessions
 
-#bind keys
-bind '"\002":"bash ~/fuzzy-playlist.sh\n"'
-#bind '"\003":"find /mnt -type f -name "*.mp3" -o -name "*.ogg" -o -name "*.flac" > ~/musics_list.txt"'
+    amixer set 'Headphone' 100%
+
+    # start music on console server
+    mocp -S
+
+    # play a beep sound
+    play -n synth 0.1 sine 312
+
+    #bind keys
+    bind '"\022":"sh random-playlist.sh\n"'        # ctrl-r
+    bind '"\002":"bash fuzzy-playlist.sh 12\n"'    # ctrl-b
+    bind '"\023":"bash fuzzy-playlist.sh\n 12 1"'  # ctrl-s shuffle on
+    bind '"\020":"sh poweroff.sh\n"'               # ctrl-p
+    bind '"\e[5~":"mocp -f\n"'                     # page prev : play previous
+    bind '"\e[6~":"mocp -r\n"'                     # page next : play next
+fi
 ```
 
-# Sources
-
-## Sound
-https://docs.voidlinux.org/config/media/alsa.html
-https://forums.raspberrypi.com/viewtopic.php?t=130099
-
-
-## Auto login
-https://wiki.voidlinux.org/voidlinux_en_all_2021-04/A/Automatic_Login_to_Graphical_Environment
