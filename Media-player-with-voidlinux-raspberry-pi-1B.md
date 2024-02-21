@@ -158,15 +158,6 @@ if [ -z "$SSH_CLIENT" ]; then
     # play a beep sound
     play -n synth 0.1 sine 312
 
-    #bind keys
-    #bind -x '"\C-r":"sh random-playlist.sh"'
-    #bind '"\C-w":"bash fuzzy-playlist.sh 64 \n"'
-    #bind '"\C-x":"bash fuzzy-playlist.sh 32 1 \n"'
-    #bind -x '"\C-p":"sh poweroff.sh"'
-    #bind -x '"\033[5~":"mocp -r"'   # page up
-    #bind -x '"\033[6~":"mocp -f"'   # page down
-    #bind -x '"\C-b":"bash play-bide.sh"'
-
     bash readkeys.sh
 fi
 ```
