@@ -75,7 +75,6 @@ while read_key; do
     $'p') mocp --play;;
     $'\020') sh poweroff.sh;; #ctrl-p
     $'s') mocp --stop;;
-    $'b') bash play-bide.sh;;
     $'r') bash random-playlist.sh;;
     $'\E[A') mocp -r;;      # arrow up
     $'\E[B') mocp -f;;      # arrow down
