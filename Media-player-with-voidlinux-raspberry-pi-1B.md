@@ -46,13 +46,51 @@ Prevent the system to run the rescue shell.
 As the raspberry is shutdown by cutting power using a switch.
 In `/etc/fstab` set last value to 0
 
-# Fuzzy search add to playlist
+# readkeys.sh 
 
-With user `player`
+```
+#!/usr/bin/env bash
 
-`musics_list.txt` must be generated once, and when musics on drive are changed (see `.zshrc`)
+interrupt_handler() {
+    echo "Interrupt signal received"
+    if [ -n "$SSH_CLIENT" ]; then
+        exit 1
+    fi
+}
 
-* ~/fuzzy-playlist.sh
+trap interrupt_handler INT TERM HUP QUIT SIGTSTP STOP
+
+read_key() {
+    if read -sN1 key; then
+      while read -sN1 -t 0.001 ; do
+        key+="${REPLY}"
+      done
+    fi
+}
+
+while read_key; do
+  case "${key}" in
+    $'\EOP') bash fuzzy-playlist.sh 32;;   # F1
+    $'\EOQ') bash fuzzy-playlist.sh 32 1;; # F2
+    $'p') mocp --play;;
+    $'\020') sh poweroff.sh;; #ctrl-p
+    $'s') mocp --stop;;
+    $'b') bash play-bide.sh;;
+    $'r') bash random-playlist.sh;;
+    $'\E[A') mocp -r;;      # arrow up
+    $'\E[B') mocp -f;;      # arrow down
+    $'\E[C') mocp -k +10;;  # arrow right
+    $'\E[D') mocp -k -10;;  # arrow left
+    *) printf %q\\n "$key";;
+  esac
+done
+```
+
+# fuzzy-playlist.sh
+
+Fuzzy search add to playlist (With user `player`)
+
+`musics_list.txt` must be generated once, and when musics on drive are changed
 
 ```
 #!/bin/bash
@@ -71,6 +109,8 @@ musics=$(fzf -e --filter "$filter" < musics_list.txt)
 
 if [ -z "$musics" ]; then
     echo "No match"
+    play -n synth 0.1 sine 200
+    play -n synth 0.1 sine 200
     exit
 fi
 
@@ -96,12 +136,22 @@ mocp --play
 # .bashrc
 
 ```
+# If not running interactively, don't do anything
+[[ $- != *i* ]] && return
+
+alias ls='ls --color=auto'
+PS1='[\u@\h \W]\$ '
+
+# prevent ctrl-s hang up
+stty -ixon
+
 cd ~
+
 
 alias emacs=qemacs
 
 if [ -z "$SSH_CLIENT" ]; then
-    # Commands to run only for non-SSH interactive sessions
+    # Commands to run only for non-SSH session
 
     amixer set 'Headphone' 100%
 
@@ -112,12 +162,15 @@ if [ -z "$SSH_CLIENT" ]; then
     play -n synth 0.1 sine 312
 
     #bind keys
-    bind '"\022":"sh random-playlist.sh\n"'        # ctrl-r
-    bind '"\002":"bash fuzzy-playlist.sh 12\n"'    # ctrl-b
-    bind '"\023":"bash fuzzy-playlist.sh\n 12 1"'  # ctrl-s shuffle on
-    bind '"\020":"sh poweroff.sh\n"'               # ctrl-p
-    bind '"\e[5~":"mocp -f\n"'                     # page prev : play previous
-    bind '"\e[6~":"mocp -r\n"'                     # page next : play next
+    #bind -x '"\C-r":"sh random-playlist.sh"'
+    #bind '"\C-w":"bash fuzzy-playlist.sh 64 \n"'
+    #bind '"\C-x":"bash fuzzy-playlist.sh 32 1 \n"'
+    #bind -x '"\C-p":"sh poweroff.sh"'
+    #bind -x '"\033[5~":"mocp -r"'   # page up
+    #bind -x '"\033[6~":"mocp -f"'   # page down
+    #bind -x '"\C-b":"bash play-bide.sh"'
+
+    bash readkeys.sh
 fi
 ```
 
