@@ -104,8 +104,6 @@ read -r filter
 
 musics=$(fzf -e --filter "$filter" < musics_list.txt)
 
-musics=$(fzf -e --filter "$filter" < musics_list.txt)
-
 if [ -z "$musics" ]; then
     echo "No match"
     play -n synth 0.1 sine 200
