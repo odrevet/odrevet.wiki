@@ -70,8 +70,8 @@ read_key() {
 
 while read_key; do
   case "${key}" in
-    $'\EOP') bash fuzzy-playlist.sh 32;;   # F1
-    $'\EOQ') bash fuzzy-playlist.sh 32 1;; # F2
+    $'\EOP'|$'\E[[A') bash fuzzy-playlist.sh 32;;
+    $'\EOQ'|$'\E[[B') bash fuzzy-playlist.sh 32 1;;
     $'p') mocp --play;;
     $'\020') sh poweroff.sh;; #ctrl-p
     $'s') mocp --stop;;
