@@ -168,3 +168,13 @@ fi
 SoundDriver = ALSA
 ALSAStutterDefeat = yes
 ```
+
+
+# /etc/sudoers
+
+Allow the system to be shutdown without a password
+
+```
+player ALL=(ALL) ALL
+player ALL=(ALL) NOPASSWD: /sbin/poweroff
+```
