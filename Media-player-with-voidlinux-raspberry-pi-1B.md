@@ -1,12 +1,29 @@
+# Goal
+
+Create a music player using a raspberry pi.
+
+it's designed so the screen is optional.  
+
 # Init
+
+* Set shell to bash
+* Install packages
+** alsa-utils: sound driver
+** moc: music player using the console
+** fzf: fuzzy search for musics to play
+** sox: play bip sounds to inform the user when the system is up or when to type
+** mimic: text to speech used to read how musics found and other information's
+* qemacs: lightweight text editor for maintenance (personal preference)
+* Create a user named `player` to play with unprivileged rights
 
 ```
 chsh -s /bin/bash
 /bin/bash
 xbps-install -u xbps
-xbps-install alsa-utils moc qemacs fzf sox
+xbps-install alsa-utils moc qemacs fzf sox mimic
 useradd -m -g audio player -s /bin/bash
 ```
+
 
 # enable audio
 
@@ -89,7 +106,10 @@ done
 
 Fuzzy search add to playlist (With user `player`)
 
-`musics_list.txt` must be generated once, and when musics on drive are changed
+`musics_list.txt` must be generated once, and when musics on drive are changed:  
+```
+find /mnt -type f \( -name "*.mp3" -o -name "*.ogg" -o -name "*.flac" \) > musics_list.txt
+```
 
 ```
 #!/bin/bash
@@ -113,6 +133,11 @@ fi
 
 mocp --stop
 mocp --clear
+
+musics_count=$(echo "$musics" | wc -l)
+
+echo "$musics_count musics found"
+mimic "$musics_count musics found"
 
 if [[ -n $shuffle ]]; then
     musics=$(echo "$musics" | shuf)
