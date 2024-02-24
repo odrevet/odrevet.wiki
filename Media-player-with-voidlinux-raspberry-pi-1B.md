@@ -108,7 +108,7 @@ Fuzzy search add to playlist (With user `player`)
 
 `musics_list.txt` must be generated once, and when musics on drive are changed:  
 ```
-find /mnt -type f \( -name "*.mp3" -o -name "*.ogg" -o -name "*.flac" \) > musics_list.txt
+find /mnt -type f \( -name "*.mp3" -o -name "*.ogg" -o -name "*.flac" -o -name "*.it" -o -name "*.xm" -o -name "*.wav" \) > musics_list.txt
 ```
 
 ```
